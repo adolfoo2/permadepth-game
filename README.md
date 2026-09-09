@@ -46,9 +46,27 @@ Responsibilities include:
 - Expanding gameplay systems while preserving deterministic host-authoritative validation.
 - Preparing private builds for testing.
 
-## Media
+## Screenshots
 
-Screenshots and videos will be added under `media/` as the project evolves.
+Selected in-development screenshots are included to show the current state of the project.
+
+| Cooperative gameplay | Android gameplay |
+| --- | --- |
+| ![Cooperative gameplay on desktop](media/screenshots/gameplay-coop-desktop.png) | ![Cooperative gameplay on Android](media/screenshots/gameplay-coop-mobile.png) |
+
+| Multiplayer lobby browser | Party exploration |
+| --- | --- |
+| ![Multiplayer lobby browser](media/screenshots/multiplayer-lobby-browser.png) | ![Party exploration close-up](media/screenshots/party-gameplay-closeup.png) |
+
+| Forest exploration | Dungeon encounter |
+| --- | --- |
+| ![Forest exploration on Android](media/screenshots/forest-exploration-mobile.png) | ![Dungeon encounter on Android](media/screenshots/dungeon-encounter-mobile.png) |
+
+| Multiplayer waiting state |
+| --- |
+| ![Multiplayer waiting state on Android](media/screenshots/coop-waiting-state-mobile.png) |
+
+Additional screenshots and videos will be added under `media/` as the project evolves.
 
 ## Source Code
 
