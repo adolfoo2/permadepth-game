@@ -1,0 +1,44 @@
+# Keep this public portfolio repository free of private source and builds.
+
+# Godot project/source files
+.godot/
+addons/
+src/
+scenes/
+scripts/
+resources/
+project.godot
+*.gd
+*.gd.uid
+*.tscn
+*.tres
+*.res
+*.import
+export_presets.cfg
+
+# Builds and exports
+*.apk
+*.aab
+*.exe
+*.pck
+*.zip
+build/
+dist/
+exports/
+
+# Credentials and local configuration
+.env
+*.env
+*.json
+*.cfg
+*.key
+*.keystore
+*.jks
+secrets/
+private/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
