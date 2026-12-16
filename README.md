@@ -1,75 +1,37 @@
+[![Permadepth: four adventurers at the sealed gate. Watch the gameplay trailer.](media/permadepth.jpg)](https://www.youtube.com/watch?v=xRzOJkpQuc4)
+
+**[Watch the gameplay trailer](https://www.youtube.com/watch?v=xRzOJkpQuc4)** · [Official site](https://permadepth.com/en/) · [Screenshots](media/screenshots/README.md) · [Live leaderboard](https://permadepth.com/en/leaderboard/)
+
 # Permadepth
 
-Permadepth is an independent 2D roguelike game currently in active development.
+A turn-based roguelike for **Android and iOS**. A wolf is two tiles away. Take a step and it gets the first hit. Wait, and it walks into your range. Now make that same turn work offline, with a friend over the network, or against a bot planning its next move.
 
-The project is being developed in Godot 4 for desktop and Android, with a focus on turn-based exploration, procedural progression, tactical combat, spell systems, and cooperative multiplayer.
+I'm [Adolfo Herrera Figueroa](https://github.com/adolfoo2) (SirA), the game's programmer and co-director. I built the Godot client, multiplayer services, combat simulation and testing tools. I share game design and direction with Maiikol, who creates the art. [Full credits](https://permadepth.com/en/credits/)
 
-Development started in 2025 and is ongoing.
+**Stack:** Godot 4 · GDScript · Rust · Node.js · PostgreSQL · Firebase  
+**Status:** Playable alpha · Google Play testing · iOS TestFlight · Windows QA
 
-## Project Status
+## A hitch on every step
 
-Permadepth is an active private-source game project. This public repository exists to share development progress, the technical stack, selected screenshots, videos, and high-level project information for portfolio and recruiting purposes.
+I recorded a 60-step walk with 100 enemies. The walk took about 13 seconds both times. What changed was how evenly the game drew those steps.
 
-The source code and production assets are not public while the game is under development.
+[![Before: 60 draw intervals over 20 ms. After: zero. The 95th percentile fell from 26.05 to 17.48 ms.](media/engineering/frame-pacing.png)](docs/frame-pacing.md)
 
-## Development Role
+I changed when queued movement and simulation work run relative to rendering. The same route still executed **1,583 enemy AI updates**. This was a controlled Windows benchmark, not a mobile FPS claim. [Read the experiment and the trade-off](docs/frame-pacing.md)
 
-This is an independent project developed by Adolfo Herrera Figueroa.
+## Engineering notes
 
-Responsibilities include:
+| Question | What I built |
+| :--- | :--- |
+| [Did the bot play better or just roll better?](docs/duel-ai.md) | A Rust simulation harness that compares decisions from the same position with paired random rolls and a 1.1-second planning budget. |
+| [Can you lose a duel without losing your run?](docs/technical-overview.md#one-potion-two-inventories) | Temporary, server-authoritative arenas with independent clocks, inventories and read-only spectators. |
+| [How do two procedural maps meet?](docs/technical-overview.md#the-forest-has-to-meet-the-cemetery) | Seeded routes that connect the forest and cemetery while keeping an optional boss off the main path. |
+| [What happens when a thumb hits a wall?](docs/development-status.md#one-continuous-touch) | Touch controls that let players turn without lifting their thumb, while preserving one-step precision in combat. |
 
-- Game systems programming.
-- Godot 4 and GDScript development.
-- Multiplayer networking architecture.
-- Android build/export workflow.
-- Firebase integration.
-- UI implementation.
-- Automated testing and regression validation.
-- Debugging and stabilization across desktop and mobile.
+| A turn in the forest | A choice at the shrine |
+| :---: | :---: |
+| [![An adventurer facing a wolf in a dark forest](media/screenshots/forest-wolf.png)](media/screenshots/forest-wolf.png) | [![A shrine offers an emerald ring or a soul](media/screenshots/shrine.png)](media/screenshots/shrine.png) |
 
-## Technical Stack
+[Project history](docs/development-status.md) · [What I'm testing next](docs/roadmap.md) · [Media gallery](media/README.md)
 
-- Engine: Godot 4.
-- Language: GDScript.
-- Platforms: Desktop and Android.
-- Multiplayer: WebRTC P2P data channels.
-- Signaling and cloud services: Firebase Auth, Firestore, Firebase Storage.
-- Connectivity: STUN/TURN ICE configuration.
-- Testing: GdUnit and command-line Godot test runs.
-- Version control: Git with private source repository.
-
-## Current Focus
-
-- Stabilizing cooperative multiplayer over the internet.
-- Improving reconnection and disconnected-player behavior.
-- Refining turn-based state synchronization.
-- Expanding gameplay systems while preserving deterministic host-authoritative validation.
-- Preparing private builds for testing.
-
-## Screenshots
-
-Selected in-development screenshots are included to show the current state of the project.
-
-| Cooperative gameplay | Android gameplay |
-| --- | --- |
-| ![Cooperative gameplay on desktop](media/screenshots/gameplay-coop-desktop.png) | ![Cooperative gameplay on Android](media/screenshots/gameplay-coop-mobile.png) |
-
-| Multiplayer lobby browser | Party exploration |
-| --- | --- |
-| ![Multiplayer lobby browser](media/screenshots/multiplayer-lobby-browser.png) | ![Party exploration close-up](media/screenshots/party-gameplay-closeup.png) |
-
-| Forest exploration | Dungeon encounter |
-| --- | --- |
-| ![Forest exploration on Android](media/screenshots/forest-exploration-mobile.png) | ![Dungeon encounter on Android](media/screenshots/dungeon-encounter-mobile.png) |
-
-| Multiplayer waiting state |
-| --- |
-| ![Multiplayer waiting state on Android](media/screenshots/coop-waiting-state-mobile.png) |
-
-Additional screenshots and videos will be added under `media/` as the project evolves.
-
-## Source Code
-
-The source code is private because Permadepth is an unreleased game in active development. This repository intentionally does not include game source files, proprietary assets, APK builds, or internal configuration.
-
-For recruiting or professional review, I can discuss the technical architecture, development process, and engineering decisions behind the project.
+This is my public engineering portfolio. The game source, builds and production assets stay private. [Usage notice](NOTICE.md)

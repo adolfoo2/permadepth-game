@@ -1,15 +1,23 @@
-# Screenshots
+[Permadepth](../../README.md) / [Media](../README.md) / Screenshots
 
-This folder contains selected public screenshots from Permadepth's development.
+# Inside the game
 
-Included images:
+These are in-engine captures with the mobile layout. Select an image to see it at full resolution.
 
-- `gameplay-coop-desktop.png`: cooperative gameplay running on desktop.
-- `gameplay-coop-mobile.png`: cooperative gameplay running on Android.
-- `multiplayer-lobby-browser.png`: multiplayer session browser.
-- `party-gameplay-closeup.png`: party exploration close-up.
-- `coop-waiting-state-mobile.png`: multiplayer waiting-state UI on Android.
-- `forest-exploration-mobile.png`: forest exploration scene on Android.
-- `dungeon-encounter-mobile.png`: dungeon encounter scene on Android.
+| Camp | Forest encounter |
+| :---: | :---: |
+| [![Lanterns and a cooking pot at camp](camp.png)](camp.png) | [![A wolf approaches the player in the forest](forest-wolf.png)](forest-wolf.png) |
+| **Inventory and equipment** | **Shrine rewards** |
+| [![A food item selected in the backpack](backpack.png)](backpack.png) | [![A choice between a ring and a soul](shrine.png)](shrine.png) |
 
-These images are shared for portfolio purposes only. Source code, private assets, builds, credentials, and internal configuration are intentionally not included.
+## Earlier development builds
+
+These show the evolution of the cooperative interface and are kept here for comparison.
+
+| Desktop co-op | Android co-op |
+| :---: | :---: |
+| [![Co-op on desktop](gameplay-coop-desktop.png)](gameplay-coop-desktop.png) | [![Co-op on Android](gameplay-coop-mobile.png)](gameplay-coop-mobile.png) |
+
+[Session browser](multiplayer-lobby-browser.png) · [Party close-up](party-gameplay-closeup.png) · [Waiting for a turn](coop-waiting-state-mobile.png) · [Forest exploration](forest-exploration-mobile.png) · [Dungeon encounter](dungeon-encounter-mobile.png)
+
+[Watch the trailer](https://www.youtube.com/watch?v=xRzOJkpQuc4) · [Back to the project](../../README.md)

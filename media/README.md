@@ -1,10 +1,11 @@
-# Media
+[Permadepth](../README.md) / Media
 
-This folder is reserved for public screenshots, short gameplay clips, and development images.
+# Watch Permadepth
 
-Recommended structure:
+[![Watch One Name, the official Permadepth gameplay trailer](permadepth.jpg)](https://www.youtube.com/watch?v=xRzOJkpQuc4)
 
-- `screenshots/`: selected gameplay, UI, lobby, combat, and Android screenshots.
-- `videos/`: short clips or compressed previews.
+[Official gameplay trailer](https://www.youtube.com/watch?v=xRzOJkpQuc4) · [Screenshot gallery](screenshots/README.md) · [Press kit](https://permadepth.com/en/press/) · [Team credits](https://permadepth.com/en/credits/)
 
-Do not add source code, project files, exported APKs, credentials, or unreleased private assets unless they are intentionally approved for public sharing.
+The cover is from the official press kit. The [frame pacing chart](../docs/frame-pacing.md) uses measurements from the Godot client. Screenshots show development builds; the interface can change.
+
+[Usage notice](../NOTICE.md)

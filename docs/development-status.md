@@ -1,29 +1,34 @@
-# Development Status
+[Permadepth](../README.md) / Development
 
-Permadepth has been in active development since 2025.
+# From a local prototype to mobile testing
 
-## Current State
+I started programming Permadepth in 2025. Maiikol and I share design and direction. My work spans the client, game simulation, online services, QA tools and release process.
 
-The project currently includes a playable core loop, desktop and Android build workflows, and ongoing multiplayer development. The focus is on making cooperative sessions reliable across real internet connections while preserving a host-authoritative gameplay model.
+| Stage | Engineering work |
+| :--- | :--- |
+| First playable prototype | Built the tile-based movement, turn order, combat, inventory and exploration loop in Godot. |
+| Online co-op | Added session discovery, player-hosted connections, state synchronization and recovery after interruptions. |
+| Dedicated simulation | Integrated Rust combat simulation with a Node.js service and built isolated PvP arenas, spectator views and replayable bot comparisons. |
+| Mobile alpha | Prepared Android builds for Google Play testing and iOS builds for TestFlight. Added touch interactions, localization and checks for purchases and restoration. |
 
-## Active Development Areas
+## One continuous touch
 
-- Cooperative multiplayer flow.
-- Lobby, session discovery, and reconnect behavior.
-- Turn-based synchronization between host and clients.
-- Android compatibility and mobile UI behavior.
-- Automated regression tests for gameplay and UI contracts.
-- General stabilization and private tester feedback.
+A tester could hold a direction to walk, slide their thumb to turn, then hit a wall and lose control until they lifted their finger. The wall had correctly stopped the character, but it had also ended the gesture.
 
-## Public Repository Scope
+I separated the two decisions. A blocked tile stops repeated steps in that direction. The same touch can still slide onto another direction and resume movement. Moving back to the center stops the walk. In combat, a single tap still means one step.
 
-This repository documents the game as a portfolio project. It does not contain source code, private assets, production credentials, builds, or internal implementation files.
+[![The mobile control layout at camp, with a directional pad and action buttons on opposite sides](../media/screenshots/camp.png)](../media/screenshots/camp.png)
 
-## Timeline
+## Making intent visible
 
-- 2025: Initial Godot prototype, core gameplay systems, map flow, combat model, UI foundations.
-- 2026: Multiplayer architecture, Firebase integration, WebRTC P2P sessions, Android testing, reconnect flow, and broader stabilization work.
+A potion can be dropped, thrown or drunk. I made the character inside the backpack a drop target: drag a potion onto the character to drink it, food to eat it, or equipment to wear it. Dropping an item on the ground has its own separate target.
 
-## Availability
+[![Backpack showing the character, equipped items, food actions and a separate drop area](../media/screenshots/backpack.png)](../media/screenshots/backpack.png)
 
-Permadepth is not publicly released yet. Private builds may be shared selectively for testing or professional review.
+## Testing across platforms
+
+I use GdUnit4 to check gameplay and UI behavior, service tests to exercise persistence and receipt handling, and repeatable scenarios to measure frame pacing and bot decisions. I also maintain a Windows QA workflow that pairs the client and server from the same revision.
+
+Permadepth is in private testing. The public materials show the work in progress, not a store release.
+
+[Performance measurements](frame-pacing.md) · [Current priorities](roadmap.md) · [Back to the project](../README.md)
